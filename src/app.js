@@ -32,7 +32,7 @@
     choose:['Open a saved Quoteleaf JSON draft','打开 Quoteleaf JSON 草稿'], draftHelp:['Download JSON with internal costs','下载包含内部成本的 JSON 草稿'],
     hr:['hr','小时'], day:['day','天'], each:['each','件'], load:['load','车'], job:['job','次'], bag:['bag','袋']
   };
-  let zh = false, tab = 'services', quote = structuredClone(sampleQuote), changed = false, dirty = false;
+  let zh = location.hash === '#zh', tab = 'services', quote = structuredClone(sampleQuote), changed = false, dirty = false;
   const t = key => copy[key]?.[zh ? 1 : 0] ?? key;
   const esc = val => String(val).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = cents => (cents/100).toLocaleString('en-AU', {style:'currency', currency:'AUD'});
